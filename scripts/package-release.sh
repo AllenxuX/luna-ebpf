@@ -38,4 +38,5 @@ with tarfile.open(out/f'luna-ebpf_{version}_docker_amd64.tar.gz') as archive:
 PY
 cp deploy/grafana/luna-ebpf-dashboard.json "$out/"
 cp deploy/prometheus/luna-alerts.yaml "$out/"
-(cd "$out" && sha256sum ./*.tar.gz docker-compose.yaml luna-ebpf-dashboard.json luna-alerts.yaml > SHA256SUMS)
+cp deploy/grafana/luna-tcp-dashboard.json deploy/prometheus/luna-tcp-alerts.yaml configs/tcp-peers.example.yaml "$out/"
+(cd "$out" && sha256sum ./*.tar.gz ./*.yaml ./*.json > SHA256SUMS)

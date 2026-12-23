@@ -13,6 +13,7 @@
 
 ## 功能
 
+- [可选 TCP 质量监控](docs/tcp-quality.md) 支持重传、RTT、零窗口与本地丢弃分析。按需启用对端 IP，设置数量上限和过期时间。
 - 自动发现所有运行中的 Docker 容器，不按网络模式过滤。
 - 导出每个容器 RX/TX Bytes、Packets 累计计数器，附带完整容器 ID 和名称。
 - 支持启动、更名、重启、退出自动更新与 Map 清理。
@@ -33,7 +34,7 @@ curl -fsS http://127.0.0.1:9808/readyz
 curl -fsS http://127.0.0.1:9808/metrics
 ```
 
-Compose 从源码构建本地 `luna-ebpf:0.1.4` 镜像，不依赖私有镜像仓库。首次构建需要下载基础镜像、Go 依赖和编译工具。Exporter 自身也会作为容器被发现。
+Compose 从源码构建本地 `luna-ebpf:0.3.0` 镜像，不依赖私有镜像仓库。首次构建需要下载基础镜像、Go 依赖和编译工具。Exporter 自身也会作为容器被发现。
 
 ```bash
 docker compose logs -f

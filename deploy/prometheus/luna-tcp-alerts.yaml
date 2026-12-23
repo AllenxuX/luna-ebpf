@@ -1,0 +1,60 @@
+groups:
+  - name: luna-tcp
+    interval: 30s
+    rules:
+      - alert: LunaTCPCollectorDown
+        expr: luna_exporter_tcp_collector_up{job="luna-ebpf"} == 0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.instance }} 的 TCP 采集器 {{ $labels.collector }} 不可用"
+      - alert: LunaTCPRetransmissionRatioHigh
+        expr: |
+          (
+            rate(luna_container_tcp_retrans_segs_total{job="luna-ebpf"}[5m])
+            / rate(luna_container_tcp_out_segs_total{job="luna-ebpf"}[5m]) > 0.03
+          )
+          and rate(luna_container_tcp_out_segs_total{job="luna-ebpf"}[5m]) > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.instance }} 上 {{ $labels.container_name }} 到 {{ $labels.peer_group }} 的采样重传比例超过 3%（服务端口 {{ $labels.service_port }}）"
+      - alert: LunaTCPRTTHigh
+        expr: |
+          luna_container_tcp_rtt_seconds{job="luna-ebpf"} > 0.3
+          and luna_container_tcp_connections{job="luna-ebpf"} >= 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.instance }} 上 {{ $labels.container_name }} 与 {{ $labels.peer_group }} 的平均 RTT 超过 300 ms（服务端口 {{ $labels.service_port }}）"
+      - alert: LunaTCPListenOverflow
+        expr: increase(luna_netns_tcp_listen_overflows_total{job="luna-ebpf"}[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.instance }} 的网络命名空间 {{ $labels.netns }} 发生 TCP 监听队列溢出"
+      - alert: LunaPeerWindowBlocked
+        expr: luna_container_tcp_peer_zero_window_blocked_connections{job="luna-ebpf"} > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.container_name }} 向 {{ $labels.peer_ip }} 发送受阻，服务端口 {{ $labels.service_port }}，检查对端读取速度"
+      - alert: LunaPeerTimeoutRetransmits
+        expr: increase(luna_container_tcp_peer_timeout_retrans_events_total{job="luna-ebpf"}[5m]) >= 3
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.container_name }} 与 {{ $labels.peer_ip }} 之间持续出现超时重传"
+      - alert: LunaPeerCapacity
+        expr: increase(luna_exporter_tcp_peer_limited_total{job="luna-ebpf"}[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.instance }} 已达对端数量上限，检查采集范围和 max_peers"

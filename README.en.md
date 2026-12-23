@@ -13,6 +13,7 @@ Built with Go, cilium/ebpf and bpf2go. Socket cgroup identity attributes traffic
 
 ## Features
 
+- [Optional TCP diagnostics](docs/tcp-quality.md) include retransmits, RTT, zero windows and local drops. Peer IP labels require explicit opt-in and have a retention limit.
 - Discover running Docker containers regardless of network mode.
 - Export cumulative RX/TX bytes and packets with full container ID and name.
 - Reconcile starts, renames, restarts and exits; clean retired BPF map entries.
@@ -32,7 +33,7 @@ curl -fsS http://127.0.0.1:9808/readyz
 curl -fsS http://127.0.0.1:9808/metrics
 ```
 
-Compose builds `luna-ebpf:0.1.4` locally from source. No published project image is required. The first build downloads base images, dependencies and compiler tools. Stop with `docker compose down`.
+Compose builds `luna-ebpf:0.3.0` locally from source. No published project image is required. The first build downloads base images, dependencies and compiler tools. Stop with `docker compose down`.
 
 The default listener is localhost. Compose uses privileged host PID/cgroup/network access. A read-only Docker socket mount does not restrict Engine API access. HTTP has no built-in authentication or TLS; secure remote scrapes with your network controls.
 

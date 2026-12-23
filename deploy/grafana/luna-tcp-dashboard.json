@@ -1,0 +1,1985 @@
+{
+  "id": null,
+  "uid": "luna-ebpf-tcp",
+  "title": "luna-ebpf · TCP 质量",
+  "description": "0.3.0 对端面板需启用 peer_ip。IP 仅表示发送端看到的地址。超时重传已计入总重传。容器数据按套接字归属。采样计数只覆盖相邻两次观测到的连接。网络命名空间数据覆盖共享该命名空间的全部进程，独立于容器、对端组和端口筛选。",
+  "tags": [
+    "luna-ebpf",
+    "ebpf",
+    "docker"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "10s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m"
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [],
+  "templating": {
+    "list": [
+      {
+        "name": "DS_PROMETHEUS",
+        "label": "数据源",
+        "type": "datasource",
+        "query": "prometheus",
+        "refresh": 1,
+        "options": []
+      },
+      {
+        "name": "job",
+        "label": "Job",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": {
+          "query": "label_values(luna_exporter_up, job)",
+          "refId": "StandardVariableQuery"
+        },
+        "definition": "label_values(luna_exporter_up, job)",
+        "refresh": 1,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      },
+      {
+        "name": "instance",
+        "label": "实例",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": {
+          "query": "label_values(luna_exporter_up{job=~\"${job:regex}\"}, instance)",
+          "refId": "StandardVariableQuery"
+        },
+        "definition": "label_values(luna_exporter_up{job=~\"${job:regex}\"}, instance)",
+        "refresh": 1,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      },
+      {
+        "name": "container",
+        "label": "容器",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": {
+          "query": "label_values(luna_container_rx_bytes_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}, container_name)",
+          "refId": "StandardVariableQuery"
+        },
+        "definition": "label_values(luna_container_rx_bytes_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}, container_name)",
+        "refresh": 1,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      },
+      {
+        "name": "peer_group",
+        "label": "对端组",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": {
+          "query": "label_values(luna_container_tcp_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}, peer_group)",
+          "refId": "StandardVariableQuery"
+        },
+        "definition": "label_values(luna_container_tcp_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}, peer_group)",
+        "refresh": 1,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      },
+      {
+        "name": "service_port",
+        "label": "服务端口",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": {
+          "query": "label_values(luna_container_tcp_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}, service_port)",
+          "refId": "StandardVariableQuery"
+        },
+        "definition": "label_values(luna_container_tcp_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}, service_port)",
+        "refresh": 1,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      },
+      {
+        "name": "netns",
+        "label": "网络命名空间",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": {
+          "query": "label_values(luna_netns_tcp_out_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}, netns)",
+          "refId": "StandardVariableQuery"
+        },
+        "definition": "label_values(luna_netns_tcp_out_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\"}, netns)",
+        "refresh": 1,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      },
+      {
+        "name": "peer_ip",
+        "label": "对端 IP",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "query": {
+          "query": "label_values(luna_container_tcp_peer_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}, peer_ip)",
+          "refId": "StandardVariableQuery"
+        },
+        "definition": "label_values(luna_container_tcp_peer_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}, peer_ip)",
+        "refresh": 1,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 17,
+      "title": "对端 · 重传事件 Top 10",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "topk(10, rate(luna_container_tcp_peer_retrans_events_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}[$__rate_interval]))",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "title": "对端 · 采样重传段比例",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_container_tcp_peer_retrans_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}[$__rate_interval]) / (rate(luna_container_tcp_peer_out_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}[$__rate_interval]) > 0)",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "title": "对端 · 本地丢弃事件 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_container_tcp_peer_drops_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}[$__rate_interval])",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}} · {{reason}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "title": "对端 · 超时重传事件 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_container_tcp_peer_timeout_retrans_events_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}[$__rate_interval])",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "title": "对端 · 当前零窗口连接",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_peer_zero_window_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "title": "对端 · 零窗口且有待发数据",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_peer_zero_window_blocked_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "title": "对端 · 接收窗口受限时间占忙碌时间比例",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_container_tcp_peer_rwnd_limited_seconds_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}[$__rate_interval]) / (rate(luna_container_tcp_peer_busy_seconds_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}[$__rate_interval]) > 0)",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "title": "对端 · 尚未发送的数据",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_peer_notsent_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "title": "对端 · 平均 RTT",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_peer_rtt_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "title": "对端 · 平均拥塞窗口（段）",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_peer_cwnd_segments{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "title": "对端 · 平均对端通告窗口",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_peer_send_window_bytes{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "title": "对端 · 已建立连接",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_peer_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "title": "对端 · 采样发现的零窗口进入次数",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "increase(luna_container_tcp_peer_zero_window_transitions_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}[$__rate_interval])",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "title": "对端 · 采样重传字节 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_container_tcp_peer_bytes_retrans_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\",peer_ip=~\"${peer_ip:regex}\"}[$__rate_interval])",
+          "legendFormat": "{{peer_ip}} · {{container_name}} / {{service_port}} · {{instance}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "title": "容器 · 已建立连接",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}",
+          "legendFormat": "{{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "容器 · 连接状态",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 56,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_state_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}",
+          "legendFormat": "{{state}} {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "容器 · 平均 RTT 与波动",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 64,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_rtt_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}",
+          "legendFormat": "RTT {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        },
+        {
+          "expr": "luna_container_tcp_rttvar_seconds{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}",
+          "legendFormat": "RTTVar {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "B",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "容器 · 平均拥塞窗口（段）",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 64,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_cwnd_segments{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}",
+          "legendFormat": "{{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "容器 · 拥塞控制算法",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 72,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_container_tcp_congestion_connections{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}",
+          "legendFormat": "{{algorithm}} {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "容器 · 采样重传段占发送段比例",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 72,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "(rate(luna_container_tcp_retrans_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval]) / rate(luna_container_tcp_out_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval])) and (rate(luna_container_tcp_out_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval]) > 0)",
+          "legendFormat": "{{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "容器 · 采样发送与重传段数 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 80,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_container_tcp_out_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval])",
+          "legendFormat": "发送 {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_container_tcp_retrans_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval])",
+          "legendFormat": "重传 {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "B",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "容器 · 重传事件 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 80,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_container_tcp_retrans_events_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval])",
+          "legendFormat": "数据 {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_container_tcp_synack_retrans_events_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval])",
+          "legendFormat": "SYN-ACK {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "B",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "容器 · 复位事件 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 88,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_container_tcp_received_resets_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval])",
+          "legendFormat": "接收 {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_container_tcp_sent_resets_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval])",
+          "legendFormat": "发送 {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "B",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "容器 · 关联套接字的丢弃事件 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 88,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_container_tcp_drops_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",container_name=~\"${container:regex}\",peer_group=~\"${peer_group:regex}\",service_port=~\"${service_port:regex}\"}[$__rate_interval])",
+          "legendFormat": "{{reason}} {{instance}} · {{container_name}} · {{peer_group}} / {{service_port}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "title": "网络命名空间 · TCP 连接与套接字",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 96,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "luna_netns_tcp_current_established{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}",
+          "legendFormat": "ESTABLISHED + CLOSE_WAIT {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        },
+        {
+          "expr": "luna_netns_tcp_time_wait{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}",
+          "legendFormat": "TIME_WAIT {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "B",
+          "range": true
+        },
+        {
+          "expr": "luna_netns_tcp_inuse{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}",
+          "legendFormat": "IPv4 在用 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "C",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "title": "网络命名空间 · 重传段占发送段比例",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 96,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "(rate(luna_netns_tcp_retrans_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval]) / rate(luna_netns_tcp_out_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])) and (rate(luna_netns_tcp_out_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval]) > 0)",
+          "legendFormat": "{{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "title": "网络命名空间 · 接收、发送与重传段数 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 104,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_netns_tcp_in_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "接收 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_out_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "发送 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "B",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_retrans_segs_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "重传 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "C",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "title": "网络命名空间 · 重传与超时 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 104,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_netns_tcp_fast_retrans_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "快速重传 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_slow_start_retrans_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "慢启动重传 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "B",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_lost_retransmit_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "重传丢失 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "C",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_timeouts_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "超时 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "D",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_spurious_rtos_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "误判超时 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "E",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "title": "网络命名空间 · DSACK 与乱序 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 112,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_netns_tcp_dsack_recv_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "DSACK {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_dsack_ofo_recv_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "乱序 DSACK {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "B",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_ofo_queue_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "乱序入队 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "C",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_ofo_drop_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "乱序丢弃 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "D",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "title": "网络命名空间 · 排队压力 / 秒",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 112,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(luna_netns_tcp_listen_overflows_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "监听溢出 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "A",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_listen_drops_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "监听丢弃 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "B",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_backlog_drops_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "积压丢弃 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "C",
+          "range": true
+        },
+        {
+          "expr": "rate(luna_netns_tcp_receive_queue_drops_total{job=~\"${job:regex}\",instance=~\"${instance:regex}\",netns=~\"${netns:regex}\"}[$__rate_interval])",
+          "legendFormat": "接收队列丢弃 {{instance}} · ns {{netns}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "refId": "D",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 6,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    }
+  ]
+}

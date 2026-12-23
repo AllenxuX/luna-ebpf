@@ -19,14 +19,19 @@ import (
 	"github.com/AllenxuX/luna-ebpf/internal/config"
 	discovery "github.com/AllenxuX/luna-ebpf/internal/docker"
 	"github.com/AllenxuX/luna-ebpf/internal/metrics"
+	"github.com/AllenxuX/luna-ebpf/internal/quality"
 	"github.com/moby/moby/client"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
-func Handler(s *collector.Store) http.Handler {
+func Handler(s *collector.Store) http.Handler { return handler(s, nil) }
+func handler(s *collector.Store, monitor *quality.Monitor) http.Handler {
 	registry := prometheus.NewRegistry()
 	registry.MustRegister(metrics.New(s))
+	if monitor != nil {
+		registry.MustRegister(monitor)
+	}
 	mux := http.NewServeMux()
 	mux.Handle("/metrics", promhttp.HandlerFor(registry, promhttp.HandlerOpts{}))
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
@@ -135,6 +140,14 @@ func Run(ctx context.Context, c config.Config) error {
 	if err = engine.Poll(time.Now()); err != nil {
 		return err
 	}
+	var monitor *quality.Monitor
+	if c.Quality.Enabled {
+		monitor, err = quality.Start(ctx, c, controller, containers, engine.owners)
+		if err != nil {
+			return err
+		}
+		defer monitor.Close()
+	}
 	if c.Check {
 		slog.Info("preflight successful; selected backend loaded and attached, maps sampled; detaching")
 		return nil
@@ -143,7 +156,7 @@ func Run(ctx context.Context, c config.Config) error {
 	if err != nil {
 		return err
 	}
-	server := &http.Server{Handler: Handler(store), ReadHeaderTimeout: 5 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second}
+	server := &http.Server{Handler: handler(store, monitor), ReadHeaderTimeout: 5 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second}
 	httpErr := make(chan error, 1)
 	go func() { httpErr <- server.Serve(listener) }()
 	defer func() {
@@ -182,6 +195,9 @@ func Run(ctx context.Context, c config.Config) error {
 		}
 		if err = maps.SyncContainers(inventory); err != nil {
 			return fmt.Errorf("refresh socket ownership: %w", err)
+		}
+		if monitor != nil {
+			monitor.Update(inventory, engine.owners)
 		}
 		return nil
 	}

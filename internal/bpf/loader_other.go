@@ -11,6 +11,10 @@ var errLinux = errors.New("luna-ebpf requires Linux; this build only supports po
 
 type Loader struct{}
 
+func SocketOwners(string, string, []collector.ContainerInfo, int) (map[uint64]uint64, error) {
+	return nil, errLinux
+}
+
 func Load(uint32) (*Loader, error)                                                 { return nil, errLinux }
 func LoadSocketTrace(uint32, string, string) (*Loader, error)                      { return nil, errLinux }
 func (*Loader) SyncContainers([]collector.ContainerInfo) error                     { return errLinux }

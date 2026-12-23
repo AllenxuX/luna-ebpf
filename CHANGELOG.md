@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — Optional TCP quality and peer diagnostics
+
+- Add per-container TCP_INFO snapshots, network namespace statistics and socket-attributed kernel events for retransmissions, resets, state transitions and local drops.
+- Expose receive-window pressure, queued bytes and timer-associated retransmissions. Add optional peer IP series with separate capacity and inactivity limits.
+- Ship a TCP dashboard, alert rules, example configuration and multi-peer fault-injection tests.
+- Preserve existing RX/TX metrics and defaults. TCP collection and IP labels are disabled by default. Additional probes depend on kernel support.
+
 ## 0.1.4 — Docker API compatibility fix
 
 - Fix startup on Docker 20.10/23/24 (API 1.41–1.43), previously rejected by the SDK's generic 1.44 negotiation floor.

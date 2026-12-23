@@ -13,6 +13,7 @@ import (
 )
 
 type Config struct {
+	Quality      Quality       `yaml:"tcp_quality"`
 	Backend      string        `yaml:"collector_backend"`
 	Listen       string        `yaml:"listen_address"`
 	DockerSocket string        `yaml:"docker_socket"`
@@ -29,7 +30,7 @@ type Config struct {
 }
 
 func Default() Config {
-	return Config{Backend: "auto", Listen: "127.0.0.1:9808", DockerSocket: "/var/run/docker.sock", CgroupRoot: "/sys/fs/cgroup", ProcRoot: "/proc", Poll: 5 * time.Second, Reconcile: 30 * time.Second, Grace: 60 * time.Second, LogLevel: "info", MapEntries: 8192, MaxNodes: 1024}
+	return Config{Quality: defaultQuality(), Backend: "auto", Listen: "127.0.0.1:9808", DockerSocket: "/var/run/docker.sock", CgroupRoot: "/sys/fs/cgroup", ProcRoot: "/proc", Poll: 5 * time.Second, Reconcile: 30 * time.Second, Grace: 60 * time.Second, LogLevel: "info", MapEntries: 8192, MaxNodes: 1024}
 }
 func Parse(args []string) (Config, error) {
 	c := Default()
@@ -108,5 +109,5 @@ func Parse(args []string) (Config, error) {
 	if !strings.HasPrefix(c.CgroupRoot, "/") || !strings.HasPrefix(c.ProcRoot, "/") || !strings.HasPrefix(c.DockerSocket, "/") {
 		return c, errors.New("cgroup_root, proc_root and docker_socket must be absolute Linux paths")
 	}
-	return c, nil
+	return c, c.Quality.Validate()
 }

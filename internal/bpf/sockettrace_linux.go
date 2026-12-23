@@ -165,6 +165,10 @@ func (l *Loader) SyncContainers(containers []collector.ContainerInfo) error {
 	})
 }
 
+func SocketOwners(proc, controller string, in []collector.ContainerInfo, limit int) (map[uint64]uint64, error) {
+	return socketInventory(proc, controller, in, limit)
+}
+
 func socketInventory(proc, controller string, containers []collector.ContainerInfo, limit int) (map[uint64]uint64, error) {
 	out := map[uint64]uint64{}
 	scanned := 0

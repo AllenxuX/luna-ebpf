@@ -1,0 +1,15 @@
+# Enable only where exposing remote IP addresses is appropriate.
+tcp_quality:
+  enabled: true
+  interval: 5s
+  info: true
+  netns: true
+  events: true
+  drops: true
+  state: true
+  peer_ip: true
+  max_peers: 128
+  peer_ttl: 10m
+  # Optional filters. Replace with names and service ports from your environment.
+  # containers: [example-service]
+  # ports: [443]
